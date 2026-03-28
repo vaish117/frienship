@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Language</title>
+        <link rel="stylesheet" href="landingpage.css">
+    </head>
+    <body>
+        <div class="stars"></div>
+        <div class="cont">
+           <img src="pink_heart-removebg-preview.png">
+           <h1>Bestie Forever</h1>
+           <p>Love but little more</p>
+           <img src="heart-removebg-preview.png">
+           <h3>Will you be my bestie?</h3>
+           <div class="button">
+           <button id="yes">yes</button>
+           <button>no</button></div>
+        <div id="celebration" class="hidden">
+            <h2>Besties forever unlocked 💖</h2>
+        </div>
+        </div>
+        <script>
+            const yes = document.getElementById("yes");
+            const celebration = document.getElementById("celebration");
+            const stars = document.querySelector(".stars");
+
+            yes.addEventListener("click", function () {
+
+                // Change background
+                document.body.classList.add("pink-bg");
+
+                // Hide stars
+                if (stars) {
+                    stars.style.display = "none";
+                }
+
+                // Show celebration text
+                celebration.classList.remove("hidden");
+
+                // Create floating hearts
+                for (let i = 0; i < 100; i++) {
+                    const heart = document.createElement("div");
+                    heart.classList.add("heart");
+                    heart.innerHTML = "💖";
+                    heart.style.left = Math.random() * 100 + "vw";
+                    heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }
+            });
+        </script>
+    </body>
+</html>
